@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Ticket Booking System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">🎬 CineBook</h1>
+            <nav class="nav">
+                <a href="#" class="nav-link active" data-page="movies">Movies</a>
+                <a href="#" class="nav-link" data-page="mybookings">My Bookings</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Movies Page -->
+            <section id="movies-page" class="page active">
+                <h2 class="section-title">Now Showing</h2>
+                <div id="movies-grid" class="movies-grid">
+                    <!-- Movies will be loaded here dynamically -->
+                    <div class="loading">Loading movies...</div>
+                </div>
+            </section>
+
+            <!-- Movie Details & Booking Page -->
+            <section id="booking-page" class="page">
+                <button class="back-btn" onclick="showPage('movies')">← Back to Movies</button>
+                
+                <div id="movie-details" class="movie-details">
+                    <!-- Movie details will be loaded here -->
+                </div>
+
+                <div class="booking-section">
+                    <h3 class="section-subtitle">Select Showtime</h3>
+                    <div id="showtimes-list" class="showtimes-list">
+                        <!-- Showtimes will be loaded here -->
+                    </div>
+
+                    <div id="seat-selection" class="seat-selection hidden">
+                        <h3 class="section-subtitle">Select Seats</h3>
+                        <div class="seat-legend">
+                            <div class="legend-item">
+                                <div class="seat available"></div>
+                                <span>Available</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="seat selected"></div>
+                                <span>Selected</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="seat booked"></div>
+                                <span>Booked</span>
+                            </div>
+                        </div>
+                        
+                        <div class="screen">SCREEN</div>
+                        <div id="seats-container" class="seats-container">
+                            <!-- Seats will be loaded here -->
+                        </div>
+
+                        <div class="booking-summary">
+                            <div class="summary-info">
+                                <span>Selected Seats: <strong id="selected-seats-text">None</strong></span>
+                                <span>Total: <strong id="total-price">$0.00</strong></span>
+                            </div>
+                            <button id="proceed-btn" class="btn btn-primary" disabled>Proceed to Book</button>
+                        </div>
+                    </div>
+
+                    <!-- Booking Form -->
+                    <div id="booking-form-section" class="booking-form-section hidden">
+                        <h3 class="section-subtitle">Enter Your Details</h3>
+                        <form id="booking-form" class="booking-form">
+                            <div class="form-group">
+                                <label for="customer-name">Full Name *</label>
+                                <input type="text" id="customer-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customer-email">Email *</label>
+                                <input type="email" id="customer-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customer-phone">Phone Number *</label>
+                                <input type="tel" id="customer-phone" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="showSeatSelection()">Back</button>
+                                <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Booking Confirmation Page -->
+            <section id="confirmation-page" class="page">
+                <div class="confirmation-container">
+                    <div class="success-icon">✓</div>
+                    <h2>Booking Confirmed!</h2>
+                    <div id="confirmation-details" class="confirmation-details">
+                        <!-- Confirmation details will be loaded here -->
+                    </div>
+                    <button class="btn btn-primary" onclick="showPage('movies')">Book Another Movie</button>
+                </div>
+            </section>
+
+            <!-- My Bookings Page -->
+            <section id="mybookings-page" class="page">
+                <h2 class="section-title">My Bookings</h2>
+                <div class="lookup-section">
+                    <p>Enter your booking ID to view your booking details:</p>
+                    <div class="lookup-form">
+                        <input type="number" id="booking-id-input" placeholder="Enter Booking ID">
+                        <button class="btn btn-primary" onclick="lookupBooking()">Search</button>
+                    </div>
+                </div>
+                <div id="booking-result" class="booking-result">
+                    <!-- Booking details will be displayed here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 CineBook. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
